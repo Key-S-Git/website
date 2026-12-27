@@ -1,5 +1,6 @@
 /**
  * ロードされたら以下のHTMLをheaderタグ内に挿入
+ * ※このファイルより前にauth.jsを読み込むこと
  */
 window.addEventListener('DOMContentLoaded', () => {
     // ヘッダーのHTML
@@ -13,6 +14,13 @@ window.addEventListener('DOMContentLoaded', () => {
           </svg>
           <div class="header-title">Key-S</div>
         </a>
+        <button type="button" id="login-button" class="login-button">
+          <span class="login-label">ログイン</span>
+          <nav class="login-menu">
+            <a href="bookmarks.html">ブックマーク</a>
+            <span id="logout">ログアウト</span>
+          </nav>
+        </button>
         <div class="hamburger">
             <span></span>
             <span></span>
@@ -21,9 +29,9 @@ window.addEventListener('DOMContentLoaded', () => {
         <nav class="nav">
           <ul>
               <li><a href="index.html"><h2>Top</h2></a></li>
-              <li><a href="#gunpla"><h2>Gunpla</h2></a></li>
-              <li><a href="#travelogues"><h2>Travelogues</h2></a></li>
-              <li><a href="#recipes"><h2>Recipes</h2></a></li>
+              <li><a href="index.html#gunpla"><h2>Gunpla</h2></a></li>
+              <li><a href="index.html#travelogues"><h2>Travelogues</h2></a></li>
+              <li><a href="index.html#recipes"><h2>Recipes</h2></a></li>
               <li><a href="form.html"><h2>Contact</h2></a></li>
           </ul>
         </nav>
@@ -44,19 +52,18 @@ window.addEventListener('DOMContentLoaded', () => {
       nav.classList.toggle('active');
     });
 
+    // index.html と "/" を同じページとして扱う
+    const normalize = (path) => (path.endsWith('/') ? path + 'index.html' : path);
+
     // メニュー内のリンクがクリックされた時
     nav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', (e) => {
-        // index.html と "/" を同じページとして扱う
-        const normalize = (path) => (path.endsWith('/') ? path + 'index.html' : path);
-
         const url = new URL(link.href, location.href);
-        const isCurrentPage =
-          normalize(url.pathname) === normalize(location.pathname) && !url.hash;
 
-        // 現在のページへのリンクなら遷移しない
-        if (isCurrentPage) {
+        // 現在のページへのリンクなら再読み込みせず、見出しがあれば移動する
+        if (normalize(url.pathname) === normalize(location.pathname)) {
           e.preventDefault();
+          if (url.hash) document.querySelector(url.hash)?.scrollIntoView();
         }
 
         // メニューは常に閉じる
@@ -64,4 +71,24 @@ window.addEventListener('DOMContentLoaded', () => {
         nav.classList.remove('active');
       });
     });
+
+    // ログインボタン
+    const loginButton = header.querySelector('#login-button');
+    const loginMenu = loginButton.querySelector('.login-menu');
+
+    if (localStorage.getItem(TOKEN_KEY)) {
+      loginButton.querySelector('.login-label').textContent = 'メニュー';
+      loginButton.addEventListener('click', () => {
+        loginButton.classList.toggle('active');
+      });
+      loginMenu.querySelector('#logout').addEventListener('click', (e) => {
+        e.stopPropagation(); // 親ボタンに伝えない
+        logout();
+      });
+    } else {
+      loginMenu.remove(); // 未ログインならメニューは不要
+      loginButton.addEventListener('click', () => {
+        location.href = LOGIN_URL;
+      });
+    }
 });
