@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.7; }
+  </style>
+  <script src="auth.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+  <h1>Googleログイン</h1>
+  <p>お持ちのGoogleアカウントからログインできます。メールアドレスは利用者の確認にのみ使います。</p>
+
+  <div id="g_id_onload" data-client_id="1098910678102-t83k1gojglcf96g9v57on8nj5tnjfu7f.apps.googleusercontent.com" data-callback="onLogin"></div>
+  <div class="g_id_signin"></div>
+
+  <p id="message" role="status"></p>
+
+  <script>
+    // ログイン済みならトップページへ
+    if (localStorage.getItem(TOKEN_KEY)) location.replace(TOP_URL);
+
+    async function onLogin(res) {
+      const message = document.getElementById('message');
+      message.textContent = '確認中です…';
+      try {
+        const result = await api({ idToken: res.credential });
+        if (result.ok) {
+          localStorage.setItem(TOKEN_KEY, result.token);
+          location.replace(TOP_URL);
+        } else if (result.status === 'registered') {
+          message.textContent = '登録を受け付けました。承認をお待ちください。';
+        } else if (result.status === 'pending') {
+          message.textContent = '承認待ちです。';
+        } else {
+          message.textContent = 'ログインできませんでした。';
+        }
+      } catch (err) {
+        console.error(err);
+        message.textContent = '通信に失敗しました。時間をおいて、もう一度お試しください。';
+      }
+    }
+  </script>
+</body>
+</html>
