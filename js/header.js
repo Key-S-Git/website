@@ -83,7 +83,9 @@ window.addEventListener('DOMContentLoaded', () => {
       });
       loginMenu.querySelector('#logout').addEventListener('click', (e) => {
         e.stopPropagation(); // 親ボタンに伝えない
-        logout();
+        if (confirm("ログアウトしますか？")) {
+          logout();
+        }
       });
     } else {
       loginMenu.remove(); // 未ログインならメニューは不要
