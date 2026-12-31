@@ -5,7 +5,7 @@
 window.addEventListener('DOMContentLoaded', () => {
     // ヘッダーのHTML
     const headerContent = `
-        <a href="#" class="header-icon-wrapper">
+        <a href="index.html#" class="header-icon-wrapper">
           <svg version="1.1" id="svg1" viewBox="0 0 10240 10240" xmlns="http://www.w3.org/2000/svg">
             <g id="layer-MC0">
               <path id="path1" d="M 0,0 H 7679.999 V 7679.999 H 0 Z" style="fill:#000000;fill-opacity:0;fill-rule:nonzero;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,0,10240)" />
