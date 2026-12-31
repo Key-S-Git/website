@@ -144,6 +144,10 @@ header.not-scrolled::before {
     cursor: pointer;
 }
 
+.login:hover {
+    cursor: pointer;
+}
+
 /* ハンバーガーアイコンの外側 */
 #header .hamburger {
     aspect-ratio: 1/1;
