@@ -6,7 +6,9 @@
   <link rel="icon" href="https://key-s-git.github.io/website/media/favicon.ico" sizes="256x256">
   <title>ログイン</title>
 
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style_login.css">
+  <link rel="stylesheet" href="css/footer.css">
   <script src="auth.js"></script>
   <script src="https://accounts.google.com/gsi/client" async></script>
 
@@ -18,14 +20,19 @@
   <meta name="twitter:card" content="summary">
 </head>
 <body>
-  <h1>Googleログイン</h1>
-  <p>お持ちのGoogleアカウントからログインできます。メールアドレスは利用者の確認にのみ使います。</p>
+  <main class="login-main">
+    <h1>Googleログイン</h1>
+    <p>お持ちのGoogleアカウントからログインできます。メールアドレスは利用者の確認にのみ使います。</p>
 
-  <div id="g_id_onload" data-client_id="1098910678102-t83k1gojglcf96g9v57on8nj5tnjfu7f.apps.googleusercontent.com" data-callback="onLogin"></div>
-  <div class="g_id_signin"></div>
+    <div id="g_id_onload" data-client_id="1098910678102-t83k1gojglcf96g9v57on8nj5tnjfu7f.apps.googleusercontent.com" data-callback="onLogin"></div>
+    <div class="g_id_signin"></div>
 
-  <p id="message" role="status"></p>
+    <p id="message" role="status"></p>
+  </main>
+  
+  <footer></footer>
 
+  <script src="js/footer.js"></script>
   <script>
     // ログイン済みならトップページへ
     if (localStorage.getItem(TOKEN_KEY)) location.replace(TOP_URL);
