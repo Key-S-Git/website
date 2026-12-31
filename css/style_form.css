@@ -49,6 +49,7 @@ label {
   display: block; 
   margin-bottom: 5px; 
   font-weight: bold; 
+  width: fit-content;
 }
 
 .form-group input[type="text"], .form-group textarea { 
