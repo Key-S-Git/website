@@ -89,6 +89,7 @@ window.addEventListener('DOMContentLoaded', () => {
       });
     } else {
       loginMenu.remove(); // 未ログインならメニューは不要
+      loginButton.classList.add('login');
       loginButton.addEventListener('click', () => {
         location.href = LOGIN_URL;
       });
